@@ -560,7 +560,7 @@ export const deleteComment = async (id: number, userId: number) => {
 };
 
 export const favoriteArticle = async (slugPayload: string, id: number) => {
-  const { _count, ...article } = prisma.article.update({
+  prisma.article.update({
     where: {
       slug: slugPayload,
     },
@@ -570,6 +570,12 @@ export const favoriteArticle = async (slugPayload: string, id: number) => {
           id: id,
         },
       },
+    },
+  });
+
+  const { _count, ...article } = await prisma.article.findUnique({
+    where: {
+      slug: slugPayload,
     },
     include: {
       tagList: {
