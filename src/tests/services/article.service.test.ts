@@ -55,13 +55,18 @@ describe('ArticleService', () => {
           image: null,
           followedBy: [],
         },
+        _count: {
+          favoritedBy: 1,
+        },
       };
 
       // When
       // @ts-ignore
       prismaMock.user.findUnique.mockResolvedValue(mockedUserResponse);
       // @ts-ignore
-      prismaMock.article.update.mockResolvedValue(mockedArticleResponse);
+      prismaMock.article.update.mockResolvedValue({});
+      // @ts-ignore
+      prismaMock.article.findUnique.mockResolvedValue(mockedArticleResponse);
 
       // Then
       await expect(favoriteArticle(slug, mockedUserResponse.id)).resolves.toHaveProperty(
